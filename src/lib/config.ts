@@ -45,8 +45,10 @@ export const config = {
   // accepting jobs that will not run for a very long time.
   maxQueueDepth: num(process.env.MAX_QUEUE_DEPTH, 200),
 
-  // Import
-  maxGamesPerSource: num(process.env.MAX_GAMES_PER_SOURCE, 100),
+  // Import. The fallback for a request that posts no `max` — small by default,
+  // because a handful is the cheap way to try the app and the browser sends its
+  // own choice on every import anyway.
+  maxGamesPerSource: num(process.env.MAX_GAMES_PER_SOURCE, 10),
   lichessToken: process.env.LICHESS_TOKEN || "",
 
   // AI coaching.

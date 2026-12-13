@@ -27,7 +27,7 @@ export const TEMPLATE_USER = {
  * Games to import, per account. Matches the Games tab's own default, so the
  * template behaves like any profile that imported without touching the selector.
  */
-export const TEMPLATE_IMPORT_MAX = 100;
+export const TEMPLATE_IMPORT_MAX = 10;
 
 export interface TemplateUserResult {
   /** The active profile id after the call. */

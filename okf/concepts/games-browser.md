@@ -34,7 +34,7 @@ what the Profiles screen does by hand: create a browser-local profile named
 "Magnus Carlsen" holding only the chess.com account `MagnusCarlsen`, write the
 `cd_profile` cookie, `POST /api/settings { sync: true }` to link any games the
 deployment already holds for that account, then `POST /api/import` with the
-Games tab's default of 100 per account and no token — the account's public
+Games tab's default of 10 per account and no token — the account's public
 games need none. A browser that already has a `MagnusCarlsen` profile reuses it
 rather than duplicating it, so pressing the button twice is safe. The profile is
 ordinary in every other respect: deleting it leaves the games and their analysis

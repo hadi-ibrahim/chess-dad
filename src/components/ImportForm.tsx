@@ -37,7 +37,7 @@ function label(p: ActiveProfile): string {
  */
 const MAX_OPTIONS = [5, 10, 25, 50, 100];
 const MAX_STORAGE_KEY = "cd_import_max";
-const DEFAULT_MAX = 100;
+const DEFAULT_MAX = 10;
 
 function storedMax(): number {
   try {

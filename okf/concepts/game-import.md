@@ -31,7 +31,7 @@ HTTP request: games are fetched from the site's public API and replayed with
 chess.js into per-ply positions, so every game can later be analysed and
 reviewed.[^lichess-export][^chesscom-api] With `analyzeAfter`, the import also
 enqueues analysis for the imported games that have moves and are not yet
-analysed. `max` is clamped to 1–200 (default `MAX_GAMES_PER_SOURCE`, 100).
+analysed. `max` is clamped to 1–200 (default `MAX_GAMES_PER_SOURCE`, 10).
 
 # Lichess
 
