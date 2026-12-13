@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ImportForm from "@/components/ImportForm";
 import AnalysisQueue from "@/components/AnalysisQueue";
+import { addTemplateUser, TEMPLATE_USER } from "@/lib/template-user";
 
 interface Game {
   id: number;
@@ -60,6 +61,8 @@ export default function Home() {
   const [queuedIds, setQueuedIds] = useState<Set<number>>(new Set());
   const [loading, setLoading] = useState(true);
   const [activeProfile, setActiveProfile] = useState<{ id: string; display_name: string; lichess_username: string; chesscom_username: string } | null>(null);
+  const [addingTemplate, setAddingTemplate] = useState(false);
+  const [templateError, setTemplateError] = useState<string | null>(null);
 
   // Filters
   const [q, setQ] = useState("");
@@ -218,12 +221,36 @@ export default function Home() {
             Games belong to a profile, so add one first. After that this tab imports and
             analyses for whoever is active.
           </p>
-          <Link
-            href="/profiles"
-            className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
-          >
-            Go to Profiles
-          </Link>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <Link
+              href="/profiles"
+              className="inline-flex min-h-11 items-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+            >
+              Go to Profiles
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setAddingTemplate(true);
+                setTemplateError(null);
+                addTemplateUser()
+                  .then(() => load())
+                  .catch((e: unknown) => setTemplateError((e as Error).message))
+                  .finally(() => setAddingTemplate(false));
+              }}
+              disabled={addingTemplate}
+              className="inline-flex min-h-11 items-center rounded-lg border border-zinc-700 px-4 text-sm font-semibold text-zinc-100 hover:border-zinc-500 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+            >
+              {addingTemplate
+                ? "Adding the GOAT…"
+                : `Add template user — the GOAT Magnus Carlsen (chess.com: ${TEMPLATE_USER.chesscom})`}
+            </button>
+          </div>
+          <p className="mx-auto mt-2 max-w-md text-xs text-zinc-500">
+            Creates a browser-local profile for chess.com&rsquo;s {TEMPLATE_USER.chesscom} and
+            imports his recent games, ready to analyse.
+          </p>
+          {templateError ? <p className="mt-2 text-sm text-rose-400">{templateError}</p> : null}
         </div>
       </div>
     );

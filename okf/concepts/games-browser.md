@@ -5,11 +5,17 @@ description: How the game library is searched, filtered, and paginated, and what
 tags: [games, search, filters, pagination, ui]
 status: stable
 generated: { by: chessdad/1.0, at: 2026-09-22 }
-updated: { by: "process:okf-code-sync", at: 2026-09-23 }
+updated: { by: "agent:vibe", at: 2026-12-13 }
 sources:
   - id: games-query-code
     resource: src/lib/db.ts
     title: Chess Dad — queryGames() search, filters, and paging
+  - id: games-page
+    resource: src/app/page.tsx
+    title: Chess Dad — the Games tab and its no-profile empty state
+  - id: template-user-code
+    resource: src/lib/template-user.ts
+    title: Chess Dad — the one-click template profile
 ---
 
 # Overview
@@ -17,6 +23,22 @@ sources:
 The library is queried **server-side**, so it stays fast as a history grows into
 the thousands: filters, sorting and paging are applied in SQLite and only one
 page of rows is ever sent to the browser.
+
+# No profile is active
+
+A browser with no profile sees a short empty state instead of the library, with
+two ways out: the ordinary **Go to Profiles** link, and **Add template user —
+the GOAT Magnus Carlsen (chess.com: MagnusCarlsen)**. The template button calls
+`addTemplateUser()` (`src/lib/template-user.ts`), which does, in order, exactly
+what the Profiles screen does by hand: create a browser-local profile named
+"Magnus Carlsen" holding only the chess.com account `MagnusCarlsen`, write the
+`cd_profile` cookie, `POST /api/settings { sync: true }` to link any games the
+deployment already holds for that account, then `POST /api/import` with the
+Games tab's default of 100 per account and no token — the account's public
+games need none. A browser that already has a `MagnusCarlsen` profile reuses it
+rather than duplicating it, so pressing the button twice is safe. The profile is
+ordinary in every other respect: deleting it leaves the games and their analysis
+behind, filed by account as always.
 
 # Search
 

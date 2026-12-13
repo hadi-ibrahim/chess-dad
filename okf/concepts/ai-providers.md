@@ -5,7 +5,7 @@ description: How a profile adds its own AI coach — the provider kinds, where t
 tags: [ai, llm, providers, privacy, cache, profiles]
 status: stable
 generated: { by: chessdad/1.0, at: 2026-09-25 }
-updated: { by: "process:ai-providers", at: 2026-09-25 }
+updated: { by: "agent:vibe", at: 2026-12-13 }
 sources:
   - id: provider-registry
     resource: src/lib/llm-providers.ts
@@ -50,12 +50,13 @@ bill.
 
 # Provider kinds
 
-The wire protocol, not the brand, is what the code branches on. Six providers
+The wire protocol, not the brand, is what the code branches on. Seven providers
 ship in `PROVIDERS`; adding a model is typing its id, adding a provider means
 adding an entry to `src/lib/llm-providers.ts`.
 
 | Provider | Kind | Endpoint | Auth | JSON output |
 |---|---|---|---|---|
+| `mistral` | openai | `https://api.mistral.ai/v1/chat/completions` | `Authorization: Bearer` | `response_format: json_object` |
 | `openai` | openai | `https://api.openai.com/v1/chat/completions` | `Authorization: Bearer` | `response_format: json_object` |
 | `deepseek` | openai | `https://api.deepseek.com/chat/completions` | `Authorization: Bearer` | `response_format: json_object`; thinking **disabled** unless the connection opts in |
 | `anthropic` | anthropic | `https://api.anthropic.com/v1/messages` | `x-api-key` + `anthropic-version` | none — parsed strictly, tolerating a code fence |
@@ -99,7 +100,7 @@ connection body as the analysis call and reads the provider's own endpoint:
 
 | Kind | Endpoint |
 |---|---|
-| openai (OpenAI, DeepSeek, custom) | `{base}/models` |
+| openai (OpenAI, Mistral, DeepSeek, custom) | `{base}/models` |
 | anthropic | `{base}/models?limit=100` |
 | google | `{base}/models?pageSize=200`, keeping only `generateContent` entries |
 | ollama | `{base}/api/tags` |

@@ -74,6 +74,14 @@ describe("listProviderModels", () => {
     assert.equal(calls[0].url, "https://api.deepseek.com/models");
   });
 
+  test("Mistral lists from its own base with bearer auth", async () => {
+    responder = () => json({ data: [{ id: "mistral-large-latest" }, { id: "ministral-8b-2512" }] });
+    const out = await listProviderModels(connection({ provider: "mistral", model: "mistral-large-latest" }));
+    assert.equal(calls[0].url, "https://api.mistral.ai/v1/models");
+    assert.equal(headersOf(calls[0]).Authorization, "Bearer sk-test");
+    assert.deepEqual(out.map((m) => m.id), ["ministral-8b-2512", "mistral-large-latest"]);
+  });
+
   test("a custom endpoint lists from the connection's base URL", async () => {
     responder = () => json({ data: [{ id: "meta-llama/llama-3-70b" }] });
     await listProviderModels(

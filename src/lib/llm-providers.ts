@@ -18,7 +18,14 @@
  * Adding a model is typing its id; adding a *provider* means adding an entry here.
  */
 
-export type ProviderId = "openai" | "anthropic" | "google" | "deepseek" | "ollama" | "custom";
+export type ProviderId =
+  | "mistral"
+  | "openai"
+  | "anthropic"
+  | "google"
+  | "deepseek"
+  | "ollama"
+  | "custom";
 export type ProviderKind = "openai" | "anthropic" | "google" | "ollama";
 
 export interface ProviderMeta {
@@ -48,6 +55,27 @@ export interface ProviderMeta {
 }
 
 export const PROVIDERS: ProviderMeta[] = [
+  {
+    id: "mistral",
+    label: "Mistral AI",
+    short: "Mistral",
+    kind: "openai",
+    defaultModel: "mistral-large-latest",
+    models: [
+      "mistral-large-latest",
+      "mistral-large-4",
+      "mistral-small-2603",
+      "ministral-14b-2512",
+      "ministral-8b-2512",
+    ],
+    keyUrl: "https://console.mistral.ai/api-keys",
+    keyRequired: true,
+    defaultBaseUrl: "https://api.mistral.ai/v1",
+    baseUrlRequired: false,
+    supportsJsonMode: true,
+    supportsThinkingToggle: false,
+    note: "OpenAI-compatible. The list is a hint — Load models shows exactly what your key supports.",
+  },
   {
     id: "openai",
     label: "OpenAI (GPT)",

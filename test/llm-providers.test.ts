@@ -38,12 +38,32 @@ describe("provider catalogue", () => {
     }
   });
 
-  test("the four required brands are present, plus a local and a custom option", () => {
-    for (const id of ["openai", "anthropic", "google", "deepseek", "ollama", "custom"]) {
+  test("the four required brands are present, plus Mistral, a local and a custom option", () => {
+    for (const id of ["mistral", "openai", "anthropic", "google", "deepseek", "ollama", "custom"]) {
       assert.ok(providerMeta(id), `missing provider ${id}`);
     }
     assert.equal(providerMeta("nope"), null);
     assert.equal(providerMeta(null), null);
+  });
+
+  test("Mistral sits first in the picker and rides the OpenAI-compatible kind", () => {
+    const mistral = PROVIDERS[0];
+    assert.equal(mistral.id, "mistral");
+    assert.equal(mistral.kind, "openai");
+    assert.equal(mistral.defaultBaseUrl, "https://api.mistral.ai/v1");
+    assert.equal(mistral.baseUrlRequired, false);
+    assert.equal(mistral.supportsJsonMode, true);
+    assert.equal(mistral.keyRequired, true);
+    assert.ok(mistral.models.includes(mistral.defaultModel), "default model is offered in the hints");
+    // A default connection is immediately usable: the server fills the base URL
+    // and the default model without anything else being typed.
+    const check = sanitizeConnection({ provider: "mistral", apiKey: "sk-test" });
+    assert.equal(check.ok, true);
+    if (check.ok) {
+      assert.equal(check.connection.baseUrl, "https://api.mistral.ai/v1");
+      assert.equal(check.connection.model, "mistral-large-latest");
+    }
+    assert.ok(!sanitizeConnection({ provider: "mistral" }).ok, "Mistral needs a key");
   });
 
   test("emptyConnection uses the provider's default model", () => {
