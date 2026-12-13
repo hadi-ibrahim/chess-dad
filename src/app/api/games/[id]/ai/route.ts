@@ -5,6 +5,7 @@ import { aiKeyFor, explainInputFor } from "@/lib/ai-context";
 import { AiRequestError, aiExplainPosition, llmUsage } from "@/lib/llm";
 import { sanitizeConnection } from "@/lib/llm-providers";
 import { config } from "@/lib/config";
+import { log } from "@/lib/log";
 
 /**
  * A whole-game run is one request per flagged move, and a slow reasoning model can
@@ -114,6 +115,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       results.push({ ply: pos.ply, ...out });
     } catch (e) {
       const kind = e instanceof AiRequestError ? e.kind : "connection";
+      // Provider failures are otherwise invisible server-side — the message
+      // only reaches the browser — so log what went wrong. The message is
+      // already key-redacted, and `log` scrubs credential-shaped fields.
+      log.warn("ai: explain failed", {
+        provider: connection.provider,
+        model: connection.model,
+        ply: pos.ply,
+        kind,
+        error: (e as Error).message,
+      });
       errors.push({ ply: pos.ply, message: (e as Error).message, kind });
       // A configuration problem (bad key, unreachable host, rate limit) would fail
       // identically for every remaining move. Stop rather than bill for a wall of
