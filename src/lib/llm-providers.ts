@@ -252,7 +252,8 @@ export interface ModelOption {
   label?: string;
 }
 
-export function emptyConnection(provider: ProviderId = "openai", id = ""): LlmConnection {
+/** No argument means the first catalogue entry — the picker's default suggestion. */
+export function emptyConnection(provider: ProviderId = PROVIDERS[0].id, id = ""): LlmConnection {
   const meta = providerMeta(provider) ?? PROVIDERS[0];
   return {
     id: id || newConnectionId(),

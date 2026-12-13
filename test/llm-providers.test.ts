@@ -74,6 +74,14 @@ describe("provider catalogue", () => {
     assert.ok(emptyConnection("openai").id.length > 0);
   });
 
+  test("a blank add starts on the first catalogue entry — Mistral", () => {
+    // Mistral is deliberately first in PROVIDERS, so the form's default
+    // suggestion is whatever sits there rather than a hard-coded id.
+    const c = emptyConnection();
+    assert.equal(c.provider, "mistral");
+    assert.equal(c.model, providerMeta("mistral")!.defaultModel);
+  });
+
   test("connectionLabel prefers the user's name, then the model", () => {
     const base: LlmConnection = {
       id: "1",
