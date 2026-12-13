@@ -630,11 +630,12 @@ async function streamProviderResponse(
  *
  * Reasoning-capable endpoints have treated it as unsupported since OpenAI's
  * o-series, and the current flagships inherit that: the GPT-5/GPT-6 families,
- * Anthropic's adaptive thinking, and DeepSeek's reasoner. Sending it anyway is a
+ * Anthropic's adaptive thinking, DeepSeek's reasoner, and Mistral's Magistral
+ * family (which rejects the parameter outright). Sending it anyway is a
  * 400 on some of them, so it is matched by name rather than assumed. Omitting it
  * only gives up sampling control, which this app never needed.
  */
-const REASONING_MODEL = /^(o[1-9]|gpt-5|gpt-6|gpt-chat-latest|deepseek-reasoner)/i;
+const REASONING_MODEL = /^(o[1-9]|gpt-5|gpt-6|gpt-chat-latest|deepseek-reasoner|magistral)/i;
 
 function isReasoningModel(model: string): boolean {
   return REASONING_MODEL.test(model.trim());

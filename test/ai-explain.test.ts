@@ -172,6 +172,33 @@ describe("aiExplainPosition", () => {
     assert.equal(out.model, "gpt-6-astra");
   });
 
+  test("Mistral's Magistral family omits temperature — the API rejects the parameter", async () => {
+    // A live review-screen call failed with Mistral refusing `temperature`:
+    // Magistral is a reasoning model with fixed sampling, unlike mistral-large.
+    responder = () => sse([{ choices: [{ delta: { content: JSON.stringify(EXPLANATION) } }] }]);
+
+    const out = await llm.aiExplainPosition(
+      input(),
+      connection({ provider: "mistral", model: "magistral-medium-latest" }),
+      KEY
+    );
+    const body = bodyOf(calls[0]);
+    assert.equal(body.temperature, undefined);
+    assert.deepEqual(body.response_format, { type: "json_object" });
+    assert.equal(out.model, "magistral-medium-latest");
+  });
+
+  test("Mistral's non-reasoning models still send temperature", async () => {
+    responder = () => sse([{ choices: [{ delta: { content: JSON.stringify(EXPLANATION) } }] }]);
+
+    await llm.aiExplainPosition(
+      input(),
+      connection({ provider: "mistral", model: "mistral-large-latest" }),
+      KEY
+    );
+    assert.equal(bodyOf(calls[0]).temperature, 0.4);
+  });
+
   test("a second call for the same provider and model is a free cache hit", async () => {
     responder = () => sse([{ choices: [{ delta: { content: JSON.stringify(EXPLANATION) } }] }]);
 

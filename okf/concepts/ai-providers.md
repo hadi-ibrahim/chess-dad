@@ -190,7 +190,9 @@ same position:
   bad key, an unknown model id) is not retried, and a 404 says to check the model
   id with **Load models**.
 * **No `temperature` for reasoning models.** It is omitted for the o-series,
-  GPT-5/GPT-6, `gpt-chat-latest`, `deepseek-reasoner`, and for Anthropic
+  GPT-5/GPT-6, `gpt-chat-latest`, `deepseek-reasoner`, Mistral's `magistral`
+  family — which rejects the parameter outright, a live review-screen call
+  failed on it before the fix — and for Anthropic
   entirely: reasoning-class endpoints reject or ignore a non-default value, and
   Claude 5's adaptive thinking is always on. Omitting it only gives up sampling
   control, which this coach does not need.
