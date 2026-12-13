@@ -305,8 +305,7 @@ The failure mode to watch is not your bill, it is the user's quota and your CPU:
 cost *you*. The app has no accounts, so if you publish the URL, the expensive
 routes are throttled per IP and the synchronous analyze route is gated — see
 [`okf/concepts/operations.md`](okf/concepts/operations.md). For a private
-deployment, put it behind an access gate instead
-([`PRODUCTION-READINESS.md`](PRODUCTION-READINESS.md)).
+deployment, put it behind an access gate instead.
 
 ## Deploying
 
